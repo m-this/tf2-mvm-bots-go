@@ -192,7 +192,8 @@ func Update(actor int32) engine.Outcome {
 
 	suspect := suspectOf[actor]
 
-	if engine.IsValidClientIndex(suspect) && !engine.IsPlayerAlive(suspect) {
+	// The suspect is held from one tick to the next, and the server can kick him in between
+	if suspect != -1 && (!engine.IsValidClientIndex(suspect) || !engine.IsPlayerAlive(suspect)) {
 		suspect = -1
 	}
 
