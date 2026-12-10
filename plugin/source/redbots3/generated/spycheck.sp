@@ -105,7 +105,8 @@ public Action CTFBotSpyCheck_Update(BehaviorAction action, int actor, float inte
 		return action.Done("Something real to shoot at");
 	}
 	int suspect = m_iSpyCheckSuspect[actor];
-	if (IsValidClientIndex(suspect) && !IsPlayerAlive(suspect))
+	// The suspect is held from one tick to the next, and the server can kick him in between
+	if ((suspect != -1) && (!IsValidClientIndex(suspect) || !IsPlayerAlive(suspect)))
 	{
 		suspect = -1;
 	}
