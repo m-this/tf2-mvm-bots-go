@@ -1,5 +1,5 @@
 GO ?= go
-GOLANGCI_VERSION ?= latest
+GOLANGCI_VERSION ?= v2.16.0
 GOLANGCI := github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_VERSION)
 PLUGIN ?= plugin
 
